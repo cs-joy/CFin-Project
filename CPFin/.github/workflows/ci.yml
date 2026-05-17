@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      with:
+        submodules: 'recursive'
+
+    - name: Set up CMake
+      uses: jwlawson/actions-setup-cmake@v1
+      with:
+        cmake-version: '3.18.0'
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential cmake libfmt-dev libcurl4-openssl-dev python3-dev python3-numpy
+
+    - name: Build
+      run: |
+        mkdir build
+        cd build
+        cmake -DCMAKE_CXX_STANDARD=17 ..
+        make
+
+    - name: Run tests
+      run: |
+        make test
