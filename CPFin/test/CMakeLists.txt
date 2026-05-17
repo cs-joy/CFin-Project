@@ -12,6 +12,7 @@ enable_testing()
 # Add the fmt and curl packages
 find_package(fmt REQUIRED)
 find_package(Python3 COMPONENTS Development NumPy)
+find_package(NLOPT REQUIRED)
 
 # Add GoogleTest
 add_subdirectory(${CMAKE_SOURCE_DIR}/../third_party/googletest ${CMAKE_BINARY_DIR}/gtest_build)
@@ -32,6 +33,10 @@ set(SRC_FILES
     ${CMAKE_SOURCE_DIR}/../src/overlays/bollinger.cpp
     ${CMAKE_SOURCE_DIR}/../src/overlays/rsi.cpp
     ${CMAKE_SOURCE_DIR}/../src/overlays/macd.cpp
+
+    ${CMAKE_SOURCE_DIR}/../src/timeseries/ar.cpp
+    ${CMAKE_SOURCE_DIR}/../src/timeseries/ma.cpp
+    ${CMAKE_SOURCE_DIR}/../src/timeseries/arma.cpp
 )
 
 set(TEST_SRC_FILES
@@ -52,6 +57,7 @@ target_link_libraries(${PROJECT_NAME}
     GTest::gtest_main
     fmt::fmt
     ${Python3_LIBRARIES}
+    ${NLOPT_LIBRARIES}
 )
 
 include(GoogleTest)
